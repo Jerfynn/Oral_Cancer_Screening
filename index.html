@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Oral Screener App</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -20,7 +19,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Custom styles for the app container -->
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -93,14 +91,14 @@
                     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
                 </svg>
                 <h1 class="text-3xl font-bold mb-4 text-gray-900">OralCheck</h1>
-                <p class="text-lg text-gray-600 mb-8">AI-powered screening for oral health awareness.</p>
+                <p class="text-lg text-gray-600 mb-8">Design prototype of an oral-health screening app.</p>
                 <button id="start-button" class="gradient-button text-white font-semibold py-4 px-8 rounded-full shadow-lg hover:shadow-xl transition-transform">
-                    Start Screening
+                    Start Demo
                 </button>
             </div>
             <div class="p-6">
                 <p class="text-xs text-gray-500 text-center">
-                    This is a screening tool, not a diagnostic device. Always consult a healthcare professional for a definitive diagnosis.
+                    This prototype does not analyse photos. It shows sample results only and is not a medical device.
                 </p>
             </div>
         </div>
@@ -108,8 +106,7 @@
         <!-- Camera Screen -->
         <div id="camera-screen" class="screen p-0 relative bg-gray-900">
             <div class="camera-placeholder flex-grow flex justify-center items-center text-white text-sm">
-                <!-- Placeholder for camera feed -->
-                <p>Camera Feed Simulation</p>
+                <p>Camera preview (not connected in this prototype)</p>
             </div>
             <div class="camera-overlay">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -137,23 +134,18 @@
         <!-- Analysis Screen (Loading) -->
         <div id="analysis-screen" class="screen hidden justify-center items-center text-center">
             <div class="animate-spin rounded-full h-16 w-16 border-b-4 border-indigo-500 mb-6"></div>
-            <p class="text-lg text-gray-700">Analyzing image...</p>
+            <p class="text-lg text-gray-700">Loading a sample result...</p>
         </div>
 
         <!-- Results Screen -->
         <div id="results-screen" class="screen text-center">
             <div class="flex-grow flex flex-col justify-center items-center p-6">
-                <!-- Result Icon -->
                 <div id="result-icon-container" class="w-24 h-24 mb-6 flex justify-center items-center rounded-full">
-                    <!-- Dynamic SVG icon will be placed here -->
                 </div>
-                <!-- Result Title -->
                 <h2 id="result-title" class="text-2xl font-bold mb-2"></h2>
-                <!-- Result Message -->
                 <p id="result-message" class="text-lg text-gray-600 mb-6"></p>
-                <!-- Disclaimer -->
                 <p class="text-sm text-gray-500 border-t border-gray-200 pt-4 mt-auto">
-                    Based on our AI analysis, the result is an indicator for awareness and does not replace a professional medical diagnosis. Consult a clinician for a full examination.
+                    This is a sample result picked at random to show the screen design. It is not based on your photo. See a dentist or doctor about any mouth ulcer, patch or lump that does not heal within three weeks.
                 </p>
             </div>
             <div class="p-4">
@@ -191,10 +183,7 @@
 
             captureButton.addEventListener('click', () => {
                 switchScreen('analysis-screen');
-                // Simulate image capture and analysis
-                setTimeout(() => {
-                    showResults();
-                }, 2000); // 2-second simulation
+                setTimeout(showResults, 2000);
             });
 
             backButton.addEventListener('click', () => {
@@ -205,29 +194,28 @@
                 const results = ['healthy', 'suspicious', 'uncertain'];
                 const randomResult = results[Math.floor(Math.random() * results.length)];
 
-                // Set content based on the result
                 let icon, title, message;
                 if (randomResult === 'healthy') {
                     icon = `<svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>`;
                     resultIconContainer.className = 'w-24 h-24 mb-6 flex justify-center items-center rounded-full bg-green-100';
-                    title = 'Healthy';
-                    message = 'The analysis did not detect any suspicious lesions.';
+                    title = 'Sample: Healthy';
+                    message = 'In the finished app, this screen would mean no suspicious areas were found.';
                 } else if (randomResult === 'suspicious') {
                     icon = `<svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>`;
                     resultIconContainer.className = 'w-24 h-24 mb-6 flex justify-center items-center rounded-full bg-red-100';
-                    title = 'Suspicious';
-                    message = 'The analysis detected a suspicious lesion. A professional consultation is highly recommended.';
-                } else { // uncertain
+                    title = 'Sample: Suspicious';
+                    message = 'In the finished app, this screen would ask you to see a clinician about a possible lesion.';
+                } else {
                     icon = `<svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9.228A4 4 0 0116 8a4 4 0 01-7.752 1.258A9.954 9.954 0 0112 5C6.477 5 2 9.079 2 14c0 1.24.475 2.404 1.258 3.315a9.954 9.954 0 01-2.427-4.137zm11.772 1.772a4 4 0 00-7.752-1.258A9.954 9.954 0 0012 19c5.523 0 10-4.079 10-9 0-1.24-.475-2.404-1.258-3.315a9.954 9.954 0 002.427 4.137z" />
                             </svg>`;
                     resultIconContainer.className = 'w-24 h-24 mb-6 flex justify-center items-center rounded-full bg-yellow-100';
-                    title = 'Uncertain';
-                    message = 'The analysis could not provide a definitive result. Please try capturing another image or consult a healthcare professional.';
+                    title = 'Sample: Uncertain';
+                    message = 'In the finished app, this screen would ask for a clearer photo.';
                 }
 
                 resultIconContainer.innerHTML = icon;
